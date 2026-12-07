@@ -5,15 +5,16 @@ import gc
 import time
 import csv
 import json
-import faulthandler
-import subprocess
+import math
 import socket
 import ctypes
-import math
-from collections import deque
+import subprocess
+import faulthandler
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+
+from collections import deque
 
 # =============================================================================
 # 1. CAMINHOS E IMPORTAÇÃO DAS DLLs DO THORLABS KINESIS (.NET)
@@ -77,8 +78,8 @@ else:
 # (MODO_ENSAIO e SUPERVISIONAR são definidos no topo do arquivo, antes dos imports.)
 FILENAME                  = "Teste1"       # Nome-base para os arquivos CSV e PNG gerados
 PASTA_SAIDA               = "Polaris"     # Pasta onde os resultados serão salvos
-TEMPO_TOTAL_EXPERIMENTO_S = 3600.0            # Duração total do ensaio (s)
-TEMPO_LOOP_ABERTO_S       = 1800.0            # Tempo inicial em malha aberta antes de fechar a malha (s)
+TEMPO_TOTAL_EXPERIMENTO_S = 610.0            # Duração total do ensaio (s)
+TEMPO_LOOP_ABERTO_S       = 10.0            # Tempo inicial em malha aberta antes de fechar a malha (s)
 
 CAMINHO_REF_CSV           = f"{PASTA_SAIDA}/{FILENAME}_referencia.csv"
 CAMINHO_CTL_CSV           = f"{PASTA_SAIDA}/{FILENAME}_controle.csv"
@@ -159,10 +160,10 @@ ESPERA_ATIVA_S        = 0.002  # Últimos ms de cada espera são feitos em esper
 #  False (SEGURO): sem polling; RequestStatus() síncrono a cada leitura (~16 ms, ~62 Hz).
 USAR_POLLING_ASSINCRONO_DQ = True
 
-POLL_DQ_MS            = 2     # Polling do KPA101 (ms) = taxa máxima de dado NOVO (2 ms -> 500 Hz).
+POLL_DQ_MS            = 5     # Polling do KPA101 (ms) = taxa máxima de dado NOVO (2 ms -> 500 Hz).
                               # Teste 1, 2, 3 e 5 ms e compare a taxa útil e o nº de reinícios.
 POLL_PIEZO_MS         = 100   # Período de polling dos KPC101 (usado apenas na rotina de Zeroing)
-PERIODO_LOOP_S        = 0.003 # Período de LEITURA do laço (s). Com 0,001 o laço lê a cada 1 ms e pega o
+PERIODO_LOOP_S        = 0.005 # Período de LEITURA do laço (s). Com 0,001 o laço lê a cada 1 ms e pega o
                               # dado novo com <=1 ms de atraso (mais leituras de .Status e CPU em 100 %).
                               # Se a leitura demorar mais que isso, o laço roda no ritmo possível.
 CMD_PERIODO_S         = 0.0   # Intervalo mínimo entre comandos de tensão (s). 0 = a cada amostra.

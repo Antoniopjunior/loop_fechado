@@ -37,7 +37,7 @@ from tkinter import ttk, messagebox, filedialog
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 
 PASTA_SCRIPT = os.path.dirname(os.path.abspath(__file__))
-ARQ_V3 = os.path.join(PASTA_SCRIPT, "PolarisPID_v3.py")
+ARQ_V3 = os.path.join(PASTA_SCRIPT, "PolarisPID.py")
 CONFIG_AUTO = os.path.join(PASTA_SCRIPT, "polaris_gui_config.json")
 sys.path.insert(0, PASTA_SCRIPT)
 import PolarisPID as v3          # só para ler os padrões e usar o supervisor (não carrega o Kinesis)
